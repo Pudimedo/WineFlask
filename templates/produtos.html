@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Produtos - Wineflask{% endblock %}
+{% block content %}
+<h2>Nossos Vinhos</h2>
+<div class="grid">
+    {% for produto in produtos %}
+    <div class="card">
+        <div class="meta">
+            <h3>{{ produto.nome }}</h3>
+            <p>{{ produto.descricao }}</p>
+            <div class="price">R$ {{ "%.2f"|format(produto.preco) }}</div>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('adicionar_carrinho', produto_id=produto.id) }}" class="btn">Adicionar ao carrinho</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

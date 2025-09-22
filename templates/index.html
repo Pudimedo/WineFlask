@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Início - Wineflask{% endblock %}
+{% block content %}
+    <header>
+        <h1>Bem-vindo ao Wineflask 🍷</h1>
+        <p class="subtitle">Descubra vinhos incríveis para todos os gostos e ocasiões.</p>
+    </header>
+    <div style="text-align:center;">
+        <a href="{{ url_for('produtos') }}" class="btn">Ver Produtos</a>
+    </div>
+{% endblock %}

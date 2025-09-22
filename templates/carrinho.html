@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Carrinho - Wineflask{% endblock %}
+{% block content %}
+<h2>Meu Carrinho</h2>
+{% if produtos %}
+<table style="width:100%; margin-top:20px;">
+    <tr>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Ações</th>
+    </tr>
+    {% for produto in produtos %}
+    <tr>
+        <td>{{ produto.nome }}</td>
+        <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
+        <td>
+            <a href="{{ url_for('remover_carrinho', produto_id=produto.id) }}" class="btn btn-delete-carrinho">Remover</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Total: R$ {{ "%.2f"|format(total) }}</h3>
+{% else %}
+<p>Seu carrinho está vazio.</p>
+{% endif %}
+{% endblock %}
